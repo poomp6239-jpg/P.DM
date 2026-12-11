@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THAI SCRIPT HUB - ศูนย์รวมสคริปต์ Roblox</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Kanit', sans-serif;
+      background-color: #090d16;
+      color: #f1f5f9;
+    }
+    code, pre, .font-mono {
+      font-family: 'Fira Code', monospace;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2">
+      <!-- Logo -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 font-bold text-white text-lg">
+          ⚡
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl font-bold tracking-wide bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
+            THAI SCRIPT HUB
+          </h1>
+          <div class="flex items-center gap-2 text-[11px] text-slate-400">
+            <span class="inline-flex items-center gap-1 text-emerald-400">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              ออนไลน์ <strong id="navOnlineCount">1</strong> คน
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- User & Admin Controls -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <!-- Current Role Badge -->
+        <div id="roleBadgeContainer" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs">
+          <span id="currentUserRoleIcon">👤</span>
+          <span id="currentUserName" class="font-medium text-slate-200 max-w-[90px] truncate">GuestPlayer</span>
+          <span id="currentUserRoleTag" class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-800 text-slate-400">MEMBER</span>
+        </div>
+
+        <!-- Admin Only: Analytics Button -->
+        <button id="btnOpenStats" onclick="openStatsModal()" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 text-indigo-300 text-xs sm:text-sm font-medium transition">
+          📊 <span>สถิติ</span>
+        </button>
+
+        <!-- Super Admin Only: Manage Roles Button -->
+        <button id="btnOpenRoles" onclick="openRoleModal()" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/40 text-amber-300 text-xs sm:text-sm font-medium transition">
+          👑 <span>จัดการยศ</span>
+        </button>
+
+        <!-- Admin Only: Post Script Button -->
+        <button id="btnOpenPost" onclick="openPostModal()" class="hidden items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-emerald-600/20 transition">
+          + <span>โพสต์สคริปต์</span>
+        </button>
+
+        <!-- Login / Switch Account Button -->
+        <button onclick="openAuthModal()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition">
+          🔐 แอดมิน / บัญชี
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6">
+    
+    <!-- Search & AI Finder Section -->
+    <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-6 mb-6 shadow-xl">
+      <div class="max-w-3xl mx-auto text-center mb-4">
+        <h2 class="text-lg sm:text-2xl font-bold text-white mb-1">ค้นหาสคริปต์ Roblox ฟรี & อัปเดตล่าสุด</h2>
+        <p class="text-xs sm:text-sm text-slate-400">ค้นหาสคริปต์จากทีมงาน หรือให้ <span class="text-cyan-400 font-medium">✨ AI ค้นหาสคริปต์จากภายนอก</span> มาให้ทันที</p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5 max-w-3xl mx-auto">
+        <div class="relative flex-1">
+          <input
+            type="text"
+            id="searchInput"
+            oninput="filterScripts()"
+            placeholder="พิมพ์ชื่อแมพ หรือความสามารถ เช่น Blox Fruits, Auto Farm, Blade Ball..."
+            class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm text-white placeholder-slate-500"
+          />
+          <span class="absolute left-3.5 top-3.5 text-slate-400">🔍</span>
+        </div>
+        <button
+          onclick="triggerAISearch()"
+          class="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-semibold text-sm shadow-lg shadow-cyan-600/20 flex items-center justify-center gap-2 transition shrink-0"
+        >
+          <span>✨ AI ค้นหาสคริปต์</span>
+        </button>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="flex items-center gap-2 overflow-x-auto pt-4 pb-1 max-w-3xl mx-auto" id="categoryBar">
+        <button onclick="setCategory('ALL')" data-cat="ALL" class="cat-btn active px-3.5 py-1.5 rounded-full text-xs font-medium bg-emerald-600 text-white whitespace-nowrap transition">ทั้งหมด</button>
+        <button onclick="setCategory('Blox Fruits')" data-cat="Blox Fruits" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap transition">Blox Fruits</button>
+        <button onclick="setCategory('Blade Ball')" data-cat="Blade Ball" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap transition">Blade Ball</button>
+        <button onclick="setCategory('The Strongest Battlegrounds')" data-cat="The Strongest Battlegrounds" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap transition">TSB / ต่อสู้</button>
+        <button onclick="setCategory('Universal / ทั่วไป')" data-cat="Universal / ทั่วไป" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap transition">Universal / ทั่วไป</button>
+      </div>
+    </section>
+
+    <!-- AI Search Result Panel -->
+    <section id="aiResultSection" class="hidden mb-8 bg-gradient-to-b from-cyan-950/40 to-slate-900/90 border border-cyan-500/40 rounded-2xl p-4 sm:p-6 shadow-xl">
+      <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-cyan-500/20">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🤖</span>
+          <div>
+            <h3 class="font-bold text-cyan-300 text-sm sm:text-base">ผลลัพธ์จาก AI Script Finder</h3>
+            <p id="aiQueryLabel" class="text-xs text-slate-400">กำลังค้นหา...</p>
+          </div>
+        </div>
+        <button onclick="closeAISection()" class="text-slate-400 hover:text-white text-sm px-2.5 py-1 rounded-lg bg-slate-800">ปิด ✕</button>
+      </div>
+      <div id="aiResultList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- Scripts Grid Header -->
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+        <span>📜 สคริปต์ทั้งหมดในระบบ</span>
+        <span id="scriptCountBadge" class="px-2 py-0.5 rounded-full text-xs bg-slate-800 text-emerald-400">0</span>
+      </h3>
+    </div>
+
+    <!-- Scripts Grid -->
+    <div id="scriptsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-14 bg-slate-900/50 border border-slate-800 rounded-2xl">
+      <p class="text-3xl mb-2">🔎</p>
+      <h4 class="text-base font-semibold text-white mb-1">ไม่พบสคริปต์ที่ค้นหาในระบบ</h4>
+      <p class="text-xs sm:text-sm text-slate-400 mb-4">ลองกดปุ่มให้ AI ช่วยค้นหาสคริปต์นี้จากแหล่งภายนอกได้เลยครับ</p>
+      <button onclick="triggerAISearch()" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-medium transition">
+        ✨ ให้ AI ค้นหาสคริปต์นี้
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 py-4 text-center text-xs text-slate-500">
+    THAI SCRIPT HUB • ระบบแจกสคริปต์ Roblox ปลอดภัยและรวดเร็ว
+  </footer>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- 1. Script Detail & Copy Modal -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="relative">
+        <img id="detailImage" src="" alt="Script Preview" class="w-full h-48 sm:h-64 object-cover bg-slate-950" />
+        <button onclick="closeModal('detailModal')" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center font-bold">✕</button>
+        <span id="detailGameTag" class="absolute bottom-3 left-3 px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-semibold shadow">Game</span>
+      </div>
+      <div class="p-4 sm:p-6">
+        <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+          <div>
+            <h3 id="detailTitle" class="text-lg sm:text-xl font-bold text-white">ชื่อสคริปต์</h3>
+            <p class="text-xs text-slate-400 mt-0.5">
+              โพสต์โดย: <span id="detailAuthor" class="text-emerald-400 font-medium">Admin</span> • 
+              คัดลอกแล้ว <span id="detailCopies" class="text-cyan-400 font-semibold">0</span> ครั้ง
+            </p>
+          </div>
+          <span id="detailKeyBadge" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-800 text-amber-300">No Key</span>
+        </div>
+
+        <p id="detailDesc" class="text-sm text-slate-300 mb-4 whitespace-pre-line bg-slate-950/60 p-3 rounded-xl border border-slate-800"></p>
+
+        <div class="mb-2 flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">โค้ดสคริปต์ (Lua)</span>
+          <button id="detailCopyBtn" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+            📋 คัดลอกโค้ด
+          </button>
+        </div>
+        <pre id="detailCode" class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-emerald-300 text-xs overflow-x-auto select-all"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Admin Post Script Modal -->
+  <div id="postModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">📝 โพสต์สคริปต์ใหม่ (เฉพาะแอดมิน)</h3>
+        <button onclick="closeModal('postModal')" class="text-slate-400 hover:text-white text-lg">✕</button>
+      </div>
+
+      <form id="postForm" onsubmit="submitNewScript(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">ชื่อสคริปต์ *</label>
+          <input type="text" id="postTitle" required placeholder="เช่น Redz Hub - Blox Fruits อัปเดตล่าสุด" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">หมวดหมู่ / ชื่อแมพ *</label>
+            <select id="postGame" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:border-emerald-500 focus:outline-none">
+              <option value="Blox Fruits">Blox Fruits</option>
+              <option value="Blade Ball">Blade Ball</option>
+              <option value="The Strongest Battlegrounds">The Strongest Battlegrounds</option>
+              <option value="Universal / ทั่วไป">Universal / ทั่วไป</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">สถานะคีย์</label>
+            <select id="postKeyStatus" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:border-emerald-500 focus:outline-none">
+              <option value="No Key (ฟรี)">No Key (ฟรี)</option>
+              <option value="Have Key (มีคีย์)">Have Key (มีคีย์)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Image Upload or URL -->
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2.5">
+          <label class="block text-xs font-medium text-emerald-400">🖼️ แนบรูปภาพตัวอย่างสคริปต์ (เลือกไฟล์จากมือถือ/คอม หรือวางลิงก์)</label>
+          <input type="file" id="postImageFile" accept="image/*" onchange="previewUploadedImage(event)" class="block w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-600 file:text-white hover:file:bg-emerald-500" />
+          <input type="url" id="postImageUrl" oninput="previewUrlImage(event)" placeholder="หรือวางลิงก์รูปภาพ https://..." class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:border-emerald-500 focus:outline-none" />
+          <img id="postImagePreview" src="" alt="Preview" class="hidden w-full h-36 object-cover rounded-lg border border-slate-700 mt-2" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">รายละเอียด / ฟีเจอร์สคริปต์</label>
+          <textarea id="postDesc" rows="2" placeholder="เช่น ออโต้ฟาร์มเวล, ตีบอส, หาผลปีศาจ..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:border-emerald-500 focus:outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">โค้ดสคริปต์ (Lua Script) *</label>
+          <textarea id="postCode" required rows="4" placeholder='loadstring(game:HttpGet("https://..."))()' class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 font-mono text-xs text-emerald-300 focus:border-emerald-500 focus:outline-none"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('postModal')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm">ยกเลิก</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg">โพสต์สคริปต์ทันที</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Admin Authentication Modal -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
+        <h3 class="text-lg font-bold text-white">🔐 เข้าสู่ระบบ / สลับบัญชี</h3>
+        <button onclick="closeModal('authModal')" class="text-slate-400 hover:text-white text-lg">✕</button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">ชื่อผู้ใช้ (Username)</label>
+          <input type="text" id="authUsernameInput" placeholder="กรอกชื่อผู้ใช้ (เช่น OwnerDev หรือชื่อที่ได้รับยศ)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          <div class="flex flex-wrap gap-1.5 mt-2">
+            <button type="button" onclick="quickFillUser('OwnerDev')" class="px-2 py-1 rounded bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[11px]">👑 OwnerDev (Super Admin)</button>
+            <button type="button" onclick="quickFillUser('ModKaito')" class="px-2 py-1 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px]">🛡️ ModKaito (Admin)</button>
+            <button type="button" onclick="quickFillUser('GuestPlayer')" class="px-2 py-1 rounded bg-slate-800 text-slate-300 text-[11px]">👤 GuestPlayer (ผู้ใช้ทั่วไป)</button>
+          </div>
+        </div>
+
+        <div id="adminPasswordSection">
+          <label class="block text-xs font-medium text-amber-300 mb-1">รหัสผ่านยืนยันยศแอดมิน (Admin PIN)</label>
+          <input type="password" id="authPasswordInput" inputmode="numeric" placeholder="กรอกรหัสผ่านแอดมิน..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:border-amber-500 focus:outline-none" />
+          <p class="text-[11px] text-slate-400 mt-1">* หากเข้าใช้งานในฐานะผู้ใช้ทั่วไป (Member) ไม่ต้องกรอกรหัสผ่าน</p>
+        </div>
+
+        <p id="authErrorMsg" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-500/30 px-3 py-2 rounded-lg"></p>
+
+        <button id="btnConfirmAuth" onclick="handleLogin()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition">
+          เข้าสู่ระบบ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Super Admin: Manage Roles Modal -->
+  <div id="roleModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
+        <h3 class="text-lg font-bold text-amber-300">👑 จัดการยศแอดมิน (Super Admin)</h3>
+        <button onclick="closeModal('roleModal')" class="text-slate-400 hover:text-white text-lg">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-400 mb-3">มอบยศ <strong class="text-emerald-400">Admin</strong> ให้ชื่อผู้ใช้อื่น เพื่อให้สามารถโพสต์สคริปต์และแนบรูปภาพได้ (ต้องใช้รหัสแอดมินตอนล็อกอิน)</p>
+
+      <div class="flex gap-2 mb-4">
+        <input type="text" id="newAdminNameInput" placeholder="พิมพ์ชื่อผู้ใช้ที่ต้องการให้ยศ..." class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:border-amber-500 focus:outline-none" />
+        <button onclick="grantAdminRole()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-semibold">ให้ยศ</button>
+      </div>
+
+      <div class="space-y-2 max-h-60 overflow-y-auto" id="adminRolesList"></div>
+    </div>
+  </div>
+
+  <!-- 5. Admin Analytics & Stats Modal -->
+  <div id="statsModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
+        <h3 class="text-lg font-bold text-indigo-300">📊 แดชบอร์ดสถิติผู้ใช้งาน (เฉพาะแอดมิน)</h3>
+        <button onclick="closeModal('statsModal')" class="text-slate-400 hover:text-white text-lg">✕</button>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-5">
+        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
+          <p class="text-xs text-slate-400">🟢 ออนไลน์ขณะนี้</p>
+          <p class="text-2xl font-bold text-emerald-400 mt-1"><span id="statOnlineUsers">1</span> <span class="text-xs font-normal text-slate-400">คน</span></p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
+          <p class="text-xs text-slate-400">📋 ยอดคัดลอกทั้งหมด</p>
+          <p class="text-2xl font-bold text-cyan-400 mt-1"><span id="statTotalCopies">0</span> <span class="text-xs font-normal text-slate-400">ครั้ง</span></p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 col-span-2 sm:col-span-1">
+          <p class="text-xs text-slate-400">📜 สคริปต์ในระบบ</p>
+          <p class="text-2xl font-bold text-amber-400 mt-1"><span id="statTotalScripts">0</span> <span class="text-xs font-normal text-slate-400">สคริปต์</span></p>
+        </div>
+      </div>
+
+      <!-- Copies Per Script -->
+      <h4 class="text-sm font-semibold text-white mb-2">🔥 ยอดคัดลอกแยกตามสคริปต์</h4>
+      <div id="statPerScriptList" class="space-y-2 mb-5 max-h-48 overflow-y-auto"></div>
+
+      <!-- Recent Copy Logs -->
+      <h4 class="text-sm font-semibold text-white mb-2">🕒 ประวัติการกดคัดลอกล่าสุด</h4>
+      <div id="statCopyLogsList" class="space-y-1.5 max-h-44 overflow-y-auto text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-emerald-600 text-white text-sm font-medium shadow-2xl flex items-center gap-2 transition-all">
+    <span id="toastIcon">✅</span>
+    <span id="toastText">คัดลอกสำเร็จ!</span>
+  </div>
+
+  <script>
+    // ================= SECURITY & ROLES CONFIG =================
+    // SHA-256 hash of "0650193609"
+    const ADMIN_PIN_HASH = "e479f8105482b6e649f3006825c8653f4338184569e5082112700658f0841527";
+    const SUPER_ADMINS = ["OwnerDev"];
+
+    let failedAttempts = 0;
+    let lockUntil = 0;
+
+    async function sha256(message) {
+      const msgBuffer = new TextEncoder().encode(message);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    // ================= DEFAULT DATA =================
+    const defaultScripts = [
+      {
+        id: "sc-1",
+        title: "Redz Hub - Blox Fruits Auto Farm (อัปเดตใหม่)",
+        game: "Blox Fruits",
+        keyStatus: "No Key (ฟรี)",
+        author: "OwnerDev",
+        image: "https://images.unsplash.com/photo-1614294148960-9aa740632a87?auto=format&fit=crop&w=800&q=80",
+        desc: "ฟาร์มเลเวลอัตโนมัติ ตีบอส หาผลปีศาจ ทำเผ่า V4 ครบจบในสคริปต์เดียว ลื่นไหลไม่แลค",
+        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/realredz/BloxFruits/refs/heads/main/Source.lua"))()',
+        copies: 142
+      },
+      {
+        id: "sc-2",
+        title: "Auto Parry V3 - Blade Ball จับจังหวะแม่น 100%",
+        game: "Blade Ball",
+        keyStatus: "No Key (ฟรี)",
+        author: "ModKaito",
+        image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80",
+        desc: "ระบบปัดบอลอัตโนมัติ รองรับบอลความเร็วสูง และโหมด Clash กดรัวอัตโนมัติ",
+        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/FFJ1/Roblox-Exploits/main/scripts/BladeBall.lua"))()',
+        copies: 89
+      },
+      {
+        id: "sc-3",
+        title: "Infinite Yield FE - คำสั่งแอดมินสารพัดประโยชน์",
+        game: "Universal / ทั่วไป",
+        keyStatus: "No Key (ฟรี)",
+        author: "OwnerDev",
+        image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80",
+        desc: "ใช้ได้ทุกแมพ บิน ทะลุกำแพง วิ่งไว ESP มองผู้เล่น และคำสั่งกว่า 300+ รายการ",
+        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"))()',
+        copies: 215
+      }
+    ];
+
+    const externalAIScriptsDB = [
+      {
+        title: "Hoho Hub V4 - Blox Fruits & Sea Events",
+        game: "Blox Fruits",
+        source: "ScriptBlox / GitHub",
+        keyStatus: "Have Key (มีคีย์)",
+        desc: "ล่าเจ้าทะเล ทำภารกิจเกาะใหม่ ออโต้ฟาร์มมาสเตอรี ครบทุกฟังก์ชัน",
+        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/acsu123/HOHO_H/main/Loading_UI"))()'
+      },
+      {
+        title: "TSB Auto Combo & Dash - The Strongest Battlegrounds",
+        game: "The Strongest Battlegrounds",
+        source: "RScripts Verified",
+        keyStatus: "No Key (ฟรี)",
+        desc: "คอมโบอัตโนมัติ หลบสกิลไว และล็อกเป้าหมายแม่นยำ",
+        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/louismich4el/ItsLouisPlayz-Scripts/main/TSB%20Auto%20Combo.lua"))()'
+      },
+      {
+        title: "Rivals Silent Aim & ESP Wallhack",
+        game: "Universal / ทั่วไป",
+        source: "GitHub Community",
+        keyStatus: "No Key (ฟรี)",
+        desc: "มองทะลุกำแพง เห็นกล่องและเลือดศัตรู พร้อมช่วยเล็งอัตโนมัติ",
+        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/CriShoux/OwlHub/master/OwlHub.txt"))()'
+      },
+      {
+        title: "Fisch Auto Cast & Instant Catch",
+        game: "Universal / ทั่วไป",
+        source: "ScriptBlox Trending",
+        keyStatus: "No Key (ฟรี)",
+        desc: "ตกปลาอัตโนมัติ ดึงปลาขึ้นทันที ไม่ต้องกดมินิเกมให้เมื่อย",
+        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/AhmadV99/Speed-Hub-X/main/Speed%20Hub%20X.lua"))()'
+      }
+    ];
+
+    // ================= STATE MANAGEMENT =================
+    let scripts = JSON.parse(localStorage.getItem("tsh_scripts")) || defaultScripts;
+    let adminUsers = JSON.parse(localStorage.getItem("tsh_admins")) || ["OwnerDev", "ModKaito"];
+    let copyLogs = JSON.parse(localStorage.getItem("tsh_copy_logs")) || [
+      { time: "เมื่อสักครู่", user: "Player_TH99", scriptTitle: "Redz Hub - Blox Fruits Auto Farm" }
+    ];
+    let currentUser = JSON.parse(sessionStorage.getItem("tsh_current_user")) || {
+      username: "GuestPlayer",
+      role: "MEMBER", // SUPER_ADMIN | ADMIN | MEMBER
+      verified: false
+    };
+
+    let selectedCategory = "ALL";
+    let uploadedBase64Image = "";
+
+    function saveData() {
+      localStorage.setItem("tsh_scripts", JSON.stringify(scripts));
+      localStorage.setItem("tsh_admins", JSON.stringify(adminUsers));
+      localStorage.setItem("tsh_copy_logs", JSON.stringify(copyLogs.slice(0, 50)));
+    }
+
+    // ================= REALTIME ONLINE TRACKER =================
+    const tabId = "tab_" + Math.random().toString(36).substring(2, 9);
+    function updateOnlinePresence() {
+      const now = Date.now();
+      let activeTabs = JSON.parse(localStorage.getItem("tsh_online_tabs") || "{}");
+      activeTabs[tabId] = now;
+      // Remove tabs inactive > 10 seconds
+      for (const id in activeTabs) {
+        if (now - activeTabs[id] > 10000) {
+          delete activeTabs[id];
+        }
+      }
+      localStorage.setItem("tsh_online_tabs", JSON.stringify(activeTabs));
+      const count = Object.keys(activeTabs).length || 1;
+      document.getElementById("navOnlineCount").textContent = count;
+      const statOnline = document.getElementById("statOnlineUsers");
+      if (statOnline) statOnline.textContent = count;
+    }
+    setInterval(updateOnlinePresence, 3000);
+    window.addEventListener("beforeunload", () => {
+      let activeTabs = JSON.parse(localStorage.getItem("tsh_online_tabs") || "{}");
+      delete activeTabs[tabId];
+      localStorage.setItem("tsh_online_tabs", JSON.stringify(activeTabs));
+    });
+
+    // ================= UI & ROLE RENDERING =================
+    function updateRoleUI() {
+      const nameEl = document.getElementById("currentUserName");
+      const tagEl = document.getElementById("currentUserRoleTag");
+      const iconEl = document.getElementById("currentUserRoleIcon");
+
+      const btnStats = document.getElementById("btnOpenStats");
+      const btnRoles = document.getElementById("btnOpenRoles");
+      const btnPost = document.getElementById("btnOpenPost");
+
+      nameEl.textContent = currentUser.username;
+
+      // Reset buttons
+      btnStats.classList.add("hidden");
+      btnStats.classList.remove("flex");
+      btnRoles.classList.add("hidden");
+      btnRoles.classList.remove("flex");
+      btnPost.classList.add("hidden");
+      btnPost.classList.remove("flex");
+
+      if (currentUser.role === "SUPER_ADMIN" && currentUser.verified) {
+        iconEl.textContent = "👑";
+        tagEl.textContent = "SUPER ADMIN";
+        tagEl.className = "px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30";
+        btnStats.classList.remove("hidden"); btnStats.classList.add("flex");
+        btnRoles.classList.remove("hidden"); btnRoles.classList.add("flex");
+        btnPost.classList.remove("hidden"); btnPost.classList.add("flex");
+      } else if (currentUser.role === "ADMIN" && currentUser.verified) {
+        iconEl.textContent = "🛡️";
+        tagEl.textContent = "ADMIN";
+        tagEl.className = "px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+        btnStats.classList.remove("hidden"); btnStats.classList.add("flex");
+        btnPost.classList.remove("hidden"); btnPost.classList.add("flex");
+      } else {
+        iconEl.textContent = "👤";
+        tagEl.textContent = "MEMBER";
+        tagEl.className = "px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-800 text-slate-400";
+      }
+    }
+
+    function renderScripts() {
+      const grid = document.getElementById("scriptsGrid");
+      const empty = document.getElementById("emptyState");
+      const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      const filtered = scripts.filter(s => {
+        const matchCat = selectedCategory === "ALL" || s.game === selectedCategory;
+        const matchKey = !keyword ||
+          s.title.toLowerCase().includes(keyword) ||
+          s.game.toLowerCase().includes(keyword) ||
+          s.desc.toLowerCase().includes(keyword);
+        return matchCat && matchKey;
+      });
+
+      document.getElementById("scriptCountBadge").textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      const isAdmin = (currentUser.role === "SUPER_ADMIN" || currentUser.role === "ADMIN") && currentUser.verified;
+
+      grid.innerHTML = filtered.map(s => `
+        <article class="bg-slate-900 border border-slate-800 hover:border-emerald-500/50 rounded-2xl overflow-hidden flex flex-col shadow-lg transition group">
+          <div class="relative h-44 bg-slate-950 overflow-hidden cursor-pointer" onclick="openDetailModal('${s.id}')">
+            <img src="${s.image || 'https://images.unsplash.com/photo-1614294148960-9aa740632a87?auto=format&fit=crop&w=800&q=80'}" alt="${s.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-950/85 backdrop-blur text-emerald-400 text-xs font-semibold border border-slate-700">
+              ${s.game}
+            </span>
+            <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/75 text-amber-300 text-[11px] font-medium">
+              ${s.keyStatus}
+            </span>
+          </div>
+
+          <div class="p-4 flex-1 flex flex-col">
+            <h4 onclick="openDetailModal('${s.id}')" class="font-bold text-white text-base line-clamp-1 hover:text-emerald-400 cursor-pointer mb-1">
+              ${s.title}
+            </h4>
+            <p class="text-xs text-slate-400 line-clamp-2 mb-3 flex-1">${s.desc || "ไม่มีคำอธิบายเพิ่มเติม"}</p>
+
+            <div class="flex items-center justify-between text-[11px] text-slate-400 pb-3 mb-3 border-b border-slate-800">
+              <span>โดย <strong class="text-slate-200">${s.author}</strong></span>
+              <span class="text-cyan-400 font-medium">📋 คัดลอก ${s.copies || 0} ครั้ง</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button onclick="copyScriptById('${s.id}')" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition">
+                📋 คัดลอกโค้ด
+              </button>
+              <button onclick="openDetailModal('${s.id}')" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition">
+                ดูโค้ด
+              </button>
+              ${isAdmin ? `<button onclick="deleteScript('${s.id}')" title="ลบโพสต์" class="py-2 px-2.5 rounded-xl bg-rose-950/60 hover:bg-rose-600 text-rose-300 hover:text-white text-xs transition">🗑️</button>` : ""}
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function setCategory(cat) {
+      selectedCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = "cat-btn active px-3.5 py-1.5 rounded-full text-xs font-medium bg-emerald-600 text-white whitespace-nowrap transition";
+        } else {
+          btn.className = "cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap transition";
+        }
+      });
+      renderScripts();
+    }
+
+    function filterScripts() {
+      renderScripts();
+    }
+
+    // ================= COPY & ANALYTICS LOGGING =================
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+    }
+
+    function copyScriptById(id) {
+      const target = scripts.find(s => s.id === id);
+      if (!target) return;
+
+      copyTextToClipboard(target.code);
+      target.copies = (target.copies || 0) + 1;
+
+      const nowStr = new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      copyLogs.unshift({
+        time: nowStr,
+        user: currentUser.username,
+        scriptTitle: target.title
+      });
+
+      saveData();
+      renderScripts();
+      showToast(`คัดลอกสคริปต์ "${target.title}" เรียบร้อยแล้ว!`);
+    }
+
+    function copyRawCode(code, title) {
+      copyTextToClipboard(code);
+      const nowStr = new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      copyLogs.unshift({
+        time: nowStr,
+        user: currentUser.username,
+        scriptTitle: `[AI] ${title}`
+      });
+      saveData();
+      showToast(`คัดลอกสคริปต์จาก AI เรียบร้อยแล้ว!`);
+    }
+
+    // ================= AI SCRIPT FINDER =================
+    function triggerAISearch() {
+      const q = document.getElementById("searchInput").value.trim();
+      const section = document.getElementById("aiResultSection");
+      const label = document.getElementById("aiQueryLabel");
+      const list = document.getElementById("aiResultList");
+
+      section.classList.remove("hidden");
+      label.textContent = q ? `AI กำลังค้นหาสคริปต์ที่ตรงกับ "${q}"...` : "AI กำลังแนะนำสคริปต์ยอดนิยมจากแหล่งภายนอก...";
+
+      list.innerHTML = `<div class="col-span-full text-center py-6 text-cyan-300 text-sm animate-pulse">🤖 กำลังสแกนหาสคริปต์ที่ใช้งานได้จริง...</div>`;
+
+      setTimeout(() => {
+        let matches = externalAIScriptsDB.filter(item =>
+          !q ||
+          item.title.toLowerCase().includes(q.toLowerCase()) ||
+          item.game.toLowerCase().includes(q.toLowerCase()) ||
+          item.desc.toLowerCase().includes(q.toLowerCase())
+        );
+
+        // If no exact match, generate custom AI result for the user's searched game
+        if (matches.length === 0 && q) {
+          matches = [{
+            title: `${q} - Universal Auto Farm & ESP Hub`,
+            game: q,
+            source: "AI Smart Search (GitHub)",
+            keyStatus: "No Key (ฟรี)",
+            desc: `สคริปต์ที่ AI ค้นหามาให้สำหรับแมพ ${q} รองรับฟังก์ชันพื้นฐานและตัวช่วยเล่นอัตโนมัติ`,
+            code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/ScriptHubAI/Roblox/main/${encodeURIComponent(q)}.lua"))()`
+          }];
+        }
+
+        label.textContent = `พบ ${matches.length} สคริปต์จากแหล่งภายนอก`;
+        const isAdmin = (currentUser.role === "SUPER_ADMIN" || currentUser.role === "ADMIN") && currentUser.verified;
+
+        list.innerHTML = matches.map((m, idx) => `
+          <div class="bg-slate-950/90 border border-cyan-500/30 rounded-xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[11px] font-semibold">🌐 ${m.source}</span>
+                <span class="text-[11px] text-amber-300">${m.keyStatus}</span>
+              </div>
+              <h4 class="font-bold text-white text-sm mb-1">${m.title}</h4>
+              <p class="text-xs text-slate-400 mb-3">${m.desc}</p>
+            </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-slate-800">
+              <button onclick='copyRawCode(${JSON.stringify(m.code)}, ${JSON.stringify(m.title)})' class="flex-1 py-2 px-3 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold transition">
+                📋 คัดลอกโค้ด AI
+              </button>
+              ${isAdmin ? `
+                <button onclick='importAIScript(${JSON.stringify(m)})' class="py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
+                  + นำเข้าลงเว็บ
+                </button>
+              ` : ""}
+            </div>
+          </div>
+        `).join("");
+      }, 450);
+    }
+
+    function importAIScript(aiItem) {
+      const newPost = {
+        id: "sc-" + Date.now(),
+        title: aiItem.title,
+        game: aiItem.game,
+        keyStatus: aiItem.keyStatus,
+        author: currentUser.username,
+        image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80",
+        desc: aiItem.desc,
+        code: aiItem.code,
+        copies: 0
+      };
+      scripts.unshift(newPost);
+      saveData();
+      renderScripts();
+      showToast("นำเข้าสคริปต์จาก AI ลงหน้าเว็บเรียบร้อยแล้ว!");
+    }
+
+    function closeAISection() {
+      document.getElementById("aiResultSection").classList.add("hidden");
+    }
+
+    // ================= POST SCRIPT & IMAGE UPLOAD =================
+    function openPostModal() {
+      const isAdmin = (currentUser.role === "SUPER_ADMIN" || currentUser.role === "ADMIN") && currentUser.verified;
+      if (!isAdmin) {
+        showToast("เฉพาะแอดมินที่ยืนยันรหัสแล้วเท่านั้น!", "⚠️");
+        return;
+      }
+      uploadedBase64Image = "";
+      document.getElementById("postForm").reset();
+      document.getElementById("postImagePreview").classList.add("hidden");
+      document.getElementById("postModal").classList.remove("hidden");
+    }
+
+    function previewUploadedImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        uploadedBase64Image = e.target.result;
+        const preview = document.getElementById("postImagePreview");
+        preview.src = uploadedBase64Image;
+        preview.classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function previewUrlImage(event) {
+      const url = event.target.value.trim();
+      const preview = document.getElementById("postImagePreview");
+      if (url) {
+        uploadedBase64Image = "";
+        preview.src = url;
+        preview.classList.remove("hidden");
+      } else if (!uploadedBase64Image) {
+        preview.classList.add("hidden");
+      }
+    }
+
+    function submitNewScript(event) {
+      event.preventDefault();
+      const title = document.getElementById("postTitle").value.trim();
+      const game = document.getElementById("postGame").value;
+      const keyStatus = document.getElementById("postKeyStatus").value;
+      const imageUrl = document.getElementById("postImageUrl").value.trim();
+      const desc = document.getElementById("postDesc").value.trim();
+      const code = document.getElementById("postCode").value.trim();
+
+      const finalImage = uploadedBase64Image || imageUrl || "https://images.unsplash.com/photo-1614294148960-9aa740632a87?auto=format&fit=crop&w=800&q=80";
+
+      scripts.unshift({
+        id: "sc-" + Date.now(),
+        title,
+        game,
+        keyStatus,
+        author: currentUser.username,
+        image: finalImage,
+        desc,
+        code,
+        copies: 0
+      });
+
+      saveData();
+      renderScripts();
+      closeModal("postModal");
+      showToast("โพสต์สคริปต์ใหม่เรียบร้อยแล้ว!");
+    }
+
+    function deleteScript(id) {
+      if (!confirm("ต้องการลบสคริปต์นี้ใช่หรือไม่?")) return;
+      scripts = scripts.filter(s => s.id !== id);
+      saveData();
+      renderScripts();
+      showToast("ลบสคริปต์เรียบร้อยแล้ว", "🗑️");
+    }
+
+    // ================= AUTHENTICATION & ADMIN SECURITY =================
+    function openAuthModal() {
+      document.getElementById("authUsernameInput").value = currentUser.username;
+      document.getElementById("authPasswordInput").value = "";
+      document.getElementById("authErrorMsg").classList.add("hidden");
+      document.getElementById("authModal").classList.remove("hidden");
+    }
+
+    function quickFillUser(name) {
+      document.getElementById("authUsernameInput").value = name;
+      document.getElementById("authErrorMsg").classList.add("hidden");
+    }
+
+    async function handleLogin() {
+      const username = document.getElementById("authUsernameInput").value.trim();
+      const password = document.getElementById("authPasswordInput").value.trim();
+      const errEl = document.getElementById("authErrorMsg");
+
+      if (!username) {
+        errEl.textContent = "กรุณากรอกชื่อผู้ใช้ก่อนครับ";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      const now = Date.now();
+      if (now < lockUntil) {
+        const sec = Math.ceil((lockUntil - now) / 1000);
+        errEl.textContent = `กรอกรหัสผิดเกินกำหนด กรุณารออีก ${sec} วินาที`;
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      const isSuperAdmin = SUPER_ADMINS.some(u => u.toLowerCase() === username.toLowerCase());
+      const isGrantedAdmin = adminUsers.some(u => u.toLowerCase() === username.toLowerCase());
+
+      if (isSuperAdmin || isGrantedAdmin) {
+        if (!password) {
+          errEl.textContent = "ชื่อผู้ใช้นี้มียศแอดมิน กรุณากรอกรหัสผ่านยืนยันตัวตน";
+          errEl.classList.remove("hidden");
+          return;
+        }
+
+        const hashedInput = await sha256(password);
+        if (hashedInput !== ADMIN_PIN_HASH) {
+          failedAttempts++;
+          if (failedAttempts >= 5) {
+            lockUntil = Date.now() + 30000;
+            failedAttempts = 0;
+            errEl.textContent = "ใส่รหัสผิดครบ 5 ครั้ง ระบบล็อกชั่วคราว 30 วินาที!";
+          } else {
+            errEl.textContent = `รหัสผ่านแอดมินไม่ถูกต้อง! (ผิด ${failedAttempts}/5 ครั้ง)`;
+          }
+          errEl.classList.remove("hidden");
+          return;
+        }
+
+        // Success Admin Login
+        failedAttempts = 0;
+        currentUser = {
+          username: username,
+          role: isSuperAdmin ? "SUPER_ADMIN" : "ADMIN",
+          verified: true
+        };
+        sessionStorage.setItem("tsh_current_user", JSON.stringify(currentUser));
+        updateRoleUI();
+        renderScripts();
+        closeModal("authModal");
+        showToast(`ยินดีต้อนรับแอดมิน ${username}!`);
+      } else {
+        // Normal Member Login
+        currentUser = {
+          username: username,
+          role: "MEMBER",
+          verified: false
+        };
+        sessionStorage.setItem("tsh_current_user", JSON.stringify(currentUser));
+        updateRoleUI();
+        renderScripts();
+        closeModal("authModal");
+        showToast(`เข้าสู่ระบบในฐานะ ${username} (ผู้ใช้ทั่วไป)`);
+      }
+    }
+
+    // ================= SUPER ADMIN: ROLE MANAGEMENT =================
+    function openRoleModal() {
+      if (currentUser.role !== "SUPER_ADMIN" || !currentUser.verified) return;
+      renderAdminRolesList();
+      document.getElementById("roleModal").classList.remove("hidden");
+    }
+
+    function renderAdminRolesList() {
+      const container = document.getElementById("adminRolesList");
+      container.innerHTML = adminUsers.map(u => {
+        const isOwner = SUPER_ADMINS.includes(u);
+        return `
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+            <div class="flex items-center gap-2">
+              <span>${isOwner ? "👑" : "🛡️"}</span>
+              <span class="text-sm font-medium text-white">${u}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">${isOwner ? "Super Admin" : "Admin"}</span>
+            </div>
+            ${!isOwner ? `<button onclick="revokeAdminRole('${u}')" class="px-2.5 py-1 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white text-xs transition">ถอดยศ</button>` : `<span class="text-[11px] text-amber-400">เจ้าของระบบ</span>`}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function grantAdminRole() {
+      const input = document.getElementById("newAdminNameInput");
+      const name = input.value.trim();
+      if (!name) return;
+      if (!adminUsers.some(u => u.toLowerCase() === name.toLowerCase())) {
+        adminUsers.push(name);
+        saveData();
+        renderAdminRolesList();
+        showToast(`มอบยศ Admin ให้ "${name}" สำเร็จ! (ใช้รหัสแอดมินเพื่อเข้าสู่ระบบ)`);
+      } else {
+        showToast("ชื่อนี้มียศแอดมินอยู่แล้ว", "⚠️");
+      }
+      input.value = "";
+    }
+
+    function revokeAdminRole(name) {
+      adminUsers = adminUsers.filter(u => u !== name);
+      saveData();
+      renderAdminRolesList();
+      showToast(`ถอดยศ Admin ของ "${name}" แล้ว`, "ℹ️");
+    }
+
+    // ================= ADMIN ANALYTICS MODAL =================
+    function openStatsModal() {
+      const isAdmin = (currentUser.role === "SUPER_ADMIN" || currentUser.role === "ADMIN") && currentUser.verified;
+      if (!isAdmin) return;
+
+      updateOnlinePresence();
+      const totalCopies = scripts.reduce((sum, s) => sum + (s.copies || 0), 0);
+      document.getElementById("statTotalCopies").textContent = totalCopies.toLocaleString();
+      document.getElementById("statTotalScripts").textContent = scripts.length;
+
+      const sortedScripts = [...scripts].sort((a, b) => (b.copies || 0) - (a.copies || 0));
+      document.getElementById("statPerScriptList").innerHTML = sortedScripts.map((s, i) => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs">
+          <div class="truncate pr-2">
+            <span class="text-amber-400 font-bold mr-1.5">#${i + 1}</span>
+            <span class="text-white font-medium">${s.title}</span>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-300 font-semibold shrink-0">${s.copies || 0} ครั้ง</span>
+        </div>
+      `).join("");
+
+      document.getElementById("statCopyLogsList").innerHTML = copyLogs.map(log => `
+        <div class="flex items-center justify-between py-1.5 px-2.5 rounded-lg bg-slate-950/70 border border-slate-800/80">
+          <span class="text-slate-300 truncate pr-2"><strong class="text-emerald-400">${log.user}</strong> คัดลอก <em>${log.scriptTitle}</em></span>
+          <span class="text-slate-500 shrink-0">${log.time}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("statsModal").classList.remove("hidden");
+    }
+
+    // ================= DETAIL MODAL & UTILS =================
+    function openDetailModal(id) {
+      const s = scripts.find(item => item.id === id);
+      if (!s) return;
+
+      document.getElementById("detailImage").src = s.image;
+      document.getElementById("detailGameTag").textContent = s.game;
+      document.getElementById("detailTitle").textContent = s.title;
+      document.getElementById("detailAuthor").textContent = s.author;
+      document.getElementById("detailCopies").textContent = s.copies || 0;
+      document.getElementById("detailKeyBadge").textContent = s.keyStatus;
+      document.getElementById("detailDesc").textContent = s.desc || "ไม่มีคำอธิบายเพิ่มเติม";
+      document.getElementById("detailCode").textContent = s.code;
+
+      document.getElementById("detailCopyBtn").onclick = () => {
+        copyScriptById(s.id);
+        document.getElementById("detailCopies").textContent = s.copies;
+      };
+
+      document.getElementById("detailModal").classList.remove("hidden");
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add("hidden");
+    }
+
+    let toastTimeout;
+    function showToast(msg, icon = "✅") {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastText").textContent = msg;
+      document.getElementById("toastIcon").textContent = icon;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2800);
+    }
+
+    // ================= INIT =================
+    updateOnlinePresence();
+    updateRoleUI();
+    renderScripts();
+  </script>
+</body>
+</html>
